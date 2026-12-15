@@ -127,6 +127,36 @@ STACK = [("python", "Python"), ("typescript", "TypeScript"), ("javascript", "Jav
          ("vite", "Vite"), ("figma", "Figma"), ("git", "Git")]
 
 
+# How each stack icon moves, in its own 24x24 icon space (centre 12,12).
+# Each entry is a list of nested animateTransforms: (type, values, seconds).
+ICON_MOTION = {
+    "python":      [("translate", "0 0;0 -1.6;0 0", 3), ("rotate", "-6 12 12;6 12 12;-6 12 12", 6)],
+    "typescript":  [("scale", "1;1.12;1", 2.4)],
+    "javascript":  [("scale", "1;1.12;1", 2.4)],
+    "react":       [("rotate", "0 12 12;360 12 12", 7)],
+    "nodedotjs":   [("rotate", "0 12 12;-14 12 12;14 12 12;0 12 12", 4)],
+    "tailwindcss": [("translate", "0 0;1.6 0;-1.6 0;0 0", 2.6)],
+    "postgresql":  [("translate", "0 0;0 -1.4;0 0", 3.4), ("rotate", "4 12 12;-4 12 12;4 12 12", 3.4)],
+    "supabase":    [("scale", "1;1;1.18;1;1.1;1;1", 2.2)],
+    "docker":      [("translate", "0 0;0 -1.8;0 0", 2.8), ("rotate", "-5 12 12;5 12 12;-5 12 12", 5.6)],
+    "vite":        [("scale", "1;1;1.2;.95;1;1", 2)],
+    "figma":       [("rotate", "-8 12 12;8 12 12;-8 12 12", 3.2), ("scale", "1;1.08;1", 3.2)],
+    "git":         [("rotate", "0 12 12;90 12 12;90 12 12;180 12 12;180 12 12", 5)],
+}
+
+
+def icon_motion(slug, inner):
+    """Wrap an icon in nested groups, one animateTransform each. Scale animates
+    about the icon's centre by shifting the origin there first."""
+    for kind, values, dur in reversed(ICON_MOTION.get(slug, [])):
+        a = f'<animateTransform attributeName="transform" type="{kind}" values="{values}" dur="{dur}s" repeatCount="indefinite"/>'
+        if kind == "scale":
+            inner = f'<g transform="translate(12 12)"><g>{a}<g transform="translate(-12 -12)">{inner}</g></g></g>'
+        else:
+            inner = f'<g>{a}{inner}</g>'
+    return inner
+
+
 def stack_grid():
     """Big tiles: brand icon + name, with a wave of light rolling across the grid.
     Icons are Simple Icons paths (CC0), stored in scripts/icons.json."""
@@ -147,7 +177,11 @@ def stack_grid():
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.1;.2;.34;1" dur="6s" begin="{delay:.2f}s" repeatCount="indefinite"/>
     </rect>
     <rect x="{tw/2-14}" y="0" width="28" height="2" rx="1" fill="{V2}" opacity=".8"/>
-    <g transform="translate({tw/2-20} 22) scale({40/24:.4f})"><path d="{icons[slug]}" fill="url(#icon)"/></g>
+    <g transform="translate({tw/2-20} 22) scale({40/24:.4f})">
+      <path d="{icons[slug]}" fill="{V1}" filter="url(#iglow)" opacity=".0">
+        <animate attributeName="opacity" values="0;.9;0" dur="3s" begin="{i*.25:.2f}s" repeatCount="indefinite"/></path>
+      {icon_motion(slug, f'<path d="{icons[slug]}" fill="url(#icon)"/>')}
+    </g>
     <text x="{tw/2}" y="{th-22}" text-anchor="middle" font-family="{SANS}" font-size="14" font-weight="600" letter-spacing="1" fill="#EDE9FE">{esc(name)}</text>
   </g>''')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
@@ -158,6 +192,7 @@ def stack_grid():
     <radialGradient id="tglow" cx=".5" cy="0" r="1"><stop offset="0" stop-color="{V1}" stop-opacity=".45"/><stop offset="1" stop-color="{V1}" stop-opacity="0"/></radialGradient>
     <linearGradient id="icon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="{V4}"/><stop offset="1" stop-color="{V1}"/></linearGradient>
     <clipPath id="frame"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="18"/></clipPath>
+    <filter id="iglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
   </defs>
   <g clip-path="url(#frame)">
   {space_bg("s", w, h, seed=11, stars=30)}

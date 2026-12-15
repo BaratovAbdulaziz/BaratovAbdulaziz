@@ -1,9 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 64" width="840" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 118" width="840" height="118">
+  <!-- 54px of top padding gives each section room to breathe -->
   <defs>
     <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
     <linearGradient id="ll" x1="0" x2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
     <linearGradient id="rl" x1="0" x2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient>
   </defs>
+  <g transform="translate(0 54)">
   <rect x="120" y="31" width="204" height="1.5" fill="url(#ll)"/>
   <rect x="516" y="31" width="204" height="1.5" fill="url(#rl)"/>
   <ellipse cy="31.75" rx="14" ry="2" fill="#fff" filter="url(#soft)">
@@ -18,4 +20,5 @@
   <path d="M498.5,13 Q499.4,17.1 503.5,18 Q499.4,18.9 498.5,23 Q497.6,18.9 493.5,18 Q497.6,17.1 498.5,13Z" fill="#C4B5FD" filter="url(#soft)">
     <animate attributeName="opacity" values="1;.35;1" dur="2.4s" begin="0s" repeatCount="indefinite"/>
   </path>
+  </g>
 </svg>

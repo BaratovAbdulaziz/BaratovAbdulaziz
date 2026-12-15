@@ -44,12 +44,14 @@ def section(slug, label, light=False):
     tw = len(label) * 19
     l2, r1 = cx - tw / 2 - 30, cx + tw / 2 + 30
     s = f'''
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 64" width="{w}" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 118" width="{w}" height="118">
+  <!-- 54px of top padding gives each section room to breathe -->
   <defs>
     {SOFT}{GLOW}
     <linearGradient id="ll" x1="0" x2="1"><stop offset="0" stop-color="{V1}" stop-opacity="0"/><stop offset="1" stop-color="{line}"/></linearGradient>
     <linearGradient id="rl" x1="0" x2="1"><stop offset="0" stop-color="{line}"/><stop offset="1" stop-color="{V1}" stop-opacity="0"/></linearGradient>
   </defs>
+  <g transform="translate(0 54)">
   <rect x="120" y="31" width="{l2-120:.0f}" height="1.5" fill="url(#ll)"/>
   <rect x="{r1:.0f}" y="31" width="{720-r1:.0f}" height="1.5" fill="url(#rl)"/>
   <ellipse cy="31.75" rx="14" ry="2" fill="{dot}" filter="url(#soft)">
@@ -62,6 +64,7 @@ def section(slug, label, light=False):
   </ellipse>
   <text x="{cx+3.5}" y="38" text-anchor="middle" font-family="{SANS}" font-size="18" font-weight="500" letter-spacing="7" fill="{txt}">{esc(label)}</text>
   {sparkle(cx + tw/2 + 12, 18, 5, spk, "2.4s")}
+  </g>
 </svg>'''
     write(f"sections/{slug}{suffix}.svg", s)
 
@@ -72,69 +75,9 @@ for slug, label in [("about", "WHOAMI"), ("stack", "STACK"), ("projects", "PROJE
     section(slug, label, light=True)
 
 
-# ---------------------------------------------------------------- whoami
-P, W_, G_, S_, K_ = V2, "#F5F3FF", "#8b84a6", "#C4B5FD", "#E9D5FF"
-lines = [
-    ("cmd", [("❯ ", P), ("whoami", W_)]),
-    ("out", [("Abdulaziz Baratov", W_), ("  ·  aka ", G_), ("noon2dev", P)]),
-    ("cmd", [("❯ ", P), ("cat ", W_), ("profile.json", S_)]),
-    ("out", [("{", G_)]),
-    ("out", [('  "role"', K_), (":  ", G_), ('"Full-Stack Developer"', S_), (",", G_)]),
-    ("out", [('  "based"', K_), (": ", G_), ('"Samarkand, Uzbekistan"', S_), (",", G_)]),
-    ("out", [('  "stack"', K_), (": ", G_), ('["Python", "TypeScript", "React", "PostgreSQL"]', S_), (",", G_)]),
-    ("out", [('  "motto"', K_), (": ", G_), ('"concept → ship"', S_)]),
-    ("out", [("}", G_)]),
-]
-y0, lh, x0 = 92, 25, 40
-body, clips, t = [], [], 0.4
-for i, (kind, segs) in enumerate(lines):
-    y = y0 + i * lh
-    n = sum(len(s) for s, _ in segs)
-    width = n * 8.6 + 20
-    dur = n * 0.045 if kind == "cmd" else 0.12
-    clips.append(f'<clipPath id="c{i}"><rect x="{x0-4}" y="{y-18}" height="24" width="0">'
-                 f'<animate attributeName="width" from="0" to="{width:.0f}" begin="{t:.2f}s" dur="{dur:.2f}s" fill="freeze"/></rect></clipPath>')
-    spans = "".join(f'<tspan fill="{c}">{esc(s)}</tspan>' for s, c in segs)
-    body.append(f'<text x="{x0}" y="{y}" clip-path="url(#c{i})" xml:space="preserve">{spans}</text>')
-    t += dur + (0.35 if kind == "cmd" else 0.08)
-yc = y0 + len(lines) * lh
-body.append(f'<text x="{x0}" y="{yc}" opacity="0" xml:space="preserve"><tspan fill="{P}">❯ </tspan>'
-            f'<set attributeName="opacity" to="1" begin="{t:.2f}s" fill="freeze"/></text>')
-body.append(f'<rect x="{x0+20}" y="{yc-14}" width="9" height="18" fill="{V2}" opacity="0">'
-            f'<set attributeName="opacity" to="1" begin="{t:.2f}s" fill="freeze"/>'
-            f'<animate attributeName="fill-opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1s" begin="{t:.2f}s" repeatCount="indefinite"/></rect>')
-
-# right side: the real logo N with animated orbit light and star
-emblem = cosmic.logo_emblem(f"{OUT}/logo.jpg", 556, 84, 272)
-
-whoami = f'''
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" width="840" height="360">
-  <defs>
-    {SOFT}{GLOW}
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{BG1}"/><stop offset="1" stop-color="{BG2}"/></linearGradient>
-    <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{V2}" stop-opacity=".65"/><stop offset=".5" stop-color="#2a1f3d"/><stop offset="1" stop-color="{V1}" stop-opacity=".5"/></linearGradient>
-    <linearGradient id="ngrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#d9d0f5"/><stop offset="1" stop-color="{V1}"/></linearGradient>
-    <linearGradient id="orb" x1="0" x2="1"><stop offset="0" stop-color="{V1}"/><stop offset=".6" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="{V2}" stop-opacity=".2"/></linearGradient>
-    <radialGradient id="halo"><stop offset="0" stop-color="{V1}" stop-opacity=".35"/><stop offset="1" stop-color="{V1}" stop-opacity="0"/></radialGradient>
-    <radialGradient id="tl" cx="0" cy="0" r="1"><stop offset="0" stop-color="{V3}" stop-opacity=".22"/><stop offset="1" stop-color="{V3}" stop-opacity="0"/></radialGradient>
-    {"".join(clips)}
-    {cosmic.bg_defs("w")}
-    <clipPath id="frame"><rect x="1" y="1" width="838" height="358" rx="16"/></clipPath>
-  </defs>
-  <g clip-path="url(#frame)">
-  {cosmic.space_bg("w", 840, 360, seed=3, stars=34, streaks=())}
-  <rect width="840" height="51" fill="#0b0614" opacity=".55"/>
-  </g>
-  <rect x="1" y="1" width="838" height="358" rx="16" fill="none" stroke="url(#bd)" stroke-width="1.5"/>
-  <circle cx="30" cy="28" r="5.5" fill="{V3}"/><circle cx="48" cy="28" r="5.5" fill="{V1}"/><circle cx="66" cy="28" r="5.5" fill="{V4}"/>
-  <text x="420" y="32" text-anchor="middle" font-family="{MONO}" font-size="12" fill="#6f6890" letter-spacing="1">noon2dev@samarkand: ~</text>
-  <rect x="1" y="50" width="838" height="1" fill="#241a36"/>
-  <g font-family="{MONO}" font-size="14.5">
-    {chr(10).join(body)}
-  </g>
-  {emblem}
-</svg>'''
-write("whoami.svg", whoami)
+# ---------------------------------------------------------------- whoami (looping terminal)
+import terminal  # noqa: E402
+write("whoami.svg", terminal.build(f"{OUT}/logo.jpg"))
 
 
 # ---------------------------------------------------------------- project cards

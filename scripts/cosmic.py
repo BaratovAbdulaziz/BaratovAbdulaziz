@@ -12,12 +12,23 @@ MONO = "'JetBrains Mono','SF Mono',Menlo,Consolas,monospace"
 SANS = "-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif"
 
 
-def bg_defs(p):
-    """Gradients/filters for space_bg; p is an id prefix so several can live in one file."""
+# ---- design tokens shared by every panel on the page -------------------------
+# One charcoal base, one border colour, one radius. Light is strongest in the
+# hero (the banner itself), faint in the middle sections (glow ~.4) and echoed
+# a little brighter in the footer.
+BASE_TOP, BASE_MID, BASE_END = "#15131b", "#0e0d12", "#121019"
+BORDER = "#2b2638"
+RADIUS = 16
+GLOW_MID, GLOW_FOOTER = .4, .8
+
+
+def bg_defs(p, glow=GLOW_MID):
+    """Gradients/filters for space_bg; p is an id prefix so several can live in one file.
+    glow scales the violet lighting: keep it low in reading areas."""
     return f'''
-    <linearGradient id="{p}base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f0820"/><stop offset=".55" stop-color="#07040d"/><stop offset="1" stop-color="#0d0619"/></linearGradient>
-    <radialGradient id="{p}neb1" cx=".12" cy="0" r=".9"><stop offset="0" stop-color="{V3}" stop-opacity=".32"/><stop offset=".5" stop-color="{V3}" stop-opacity=".06"/><stop offset="1" stop-color="{V3}" stop-opacity="0"/></radialGradient>
-    <radialGradient id="{p}neb2" cx="1" cy="1" r=".8"><stop offset="0" stop-color="{V1}" stop-opacity=".28"/><stop offset=".55" stop-color="{V1}" stop-opacity=".04"/><stop offset="1" stop-color="{V1}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="{p}base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{BASE_TOP}"/><stop offset=".55" stop-color="{BASE_MID}"/><stop offset="1" stop-color="{BASE_END}"/></linearGradient>
+    <radialGradient id="{p}neb1" cx=".12" cy="0" r=".9"><stop offset="0" stop-color="{V3}" stop-opacity="{.32*glow:.3f}"/><stop offset=".5" stop-color="{V3}" stop-opacity="{.06*glow:.3f}"/><stop offset="1" stop-color="{V3}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="{p}neb2" cx="1" cy="1" r=".8"><stop offset="0" stop-color="{V1}" stop-opacity="{.28*glow:.3f}"/><stop offset=".55" stop-color="{V1}" stop-opacity="{.04*glow:.3f}"/><stop offset="1" stop-color="{V1}" stop-opacity="0"/></radialGradient>
     <linearGradient id="{p}streak" x1="0" x2="1"><stop offset="0" stop-color="{V1}" stop-opacity="0"/><stop offset=".55" stop-color="{V2}" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
     <filter id="{p}blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>'''
 
@@ -39,7 +50,7 @@ def space_bg(p, w, h, seed=1, stars=22, streaks=("tl", "br")):
                        f'<animate attributeName="stroke-dashoffset" values="50;-1000;-1000" keyTimes="0;.6;1" dur="{dur}s" begin="{rnd.uniform(0, 3):.1f}s" repeatCount="indefinite"/></path>')
     for _ in range(stars):
         x, y = rnd.uniform(8, w - 8), rnd.uniform(8, h - 8)
-        r, o = rnd.uniform(.5, 1.4), rnd.uniform(.35, .9)
+        r, o = rnd.uniform(.5, 1.3), rnd.uniform(.25, .6)
         out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="#E9D5FF" opacity="{o*.4:.2f}">'
                    f'<animate attributeName="opacity" values="{o*.4:.2f};{o:.2f};{o*.4:.2f}" dur="{rnd.uniform(2.5, 6):.1f}s" '
                    f'begin="{rnd.uniform(0, 4):.1f}s" repeatCount="indefinite"/></circle>')
@@ -91,40 +102,11 @@ def logo_emblem(logo_path, x, y, width, p="em"):
   </svg>'''
 
 
-# --------------------------------------------------------------------------- tagline
-def tagline(phrases, w=840, h=56, size=19):
-    """Typed, deleted and retyped phrases, centred, with a caret that follows the text.
-    Monospace, so each phrase's width is known: len * size * 0.6."""
-    cw = size * 0.6
-    n = len(phrases)
-    seg = 4.2                     # seconds per phrase: type, hold, delete
-    total = seg * n
-    out = []
-    for i, ph in enumerate(phrases):
-        tw = len(ph) * cw
-        x0 = w / 2 - tw / 2
-        a, b = i * seg / total, (i + 1) * seg / total
-        t_typed = a + (1.4 / total)
-        t_hold = a + (3.4 / total)
-        kt = f"0;{a:.4f};{t_typed:.4f};{t_hold:.4f};{b - .0001:.4f};1"
-        out.append(
-            f'<clipPath id="tc{i}"><rect x="{x0-2:.1f}" y="0" height="{h}" width="0">'
-            f'<animate attributeName="width" values="0;0;{tw+4:.1f};{tw+4:.1f};0;0" keyTimes="{kt}" dur="{total}s" repeatCount="indefinite"/></rect></clipPath>'
-            f'<text x="{x0:.1f}" y="{h/2+size*.35:.1f}" clip-path="url(#tc{i})" font-family="{MONO}" font-size="{size}" fill="url(#tg)" xml:space="preserve">{esc(ph)}</text>'
-            f'<rect y="{h/2-size*.55:.1f}" width="2.5" height="{size*1.15:.1f}" fill="{V2}" opacity="0">'
-            f'<animate attributeName="x" values="{x0:.1f};{x0:.1f};{x0+tw+3:.1f};{x0+tw+3:.1f};{x0:.1f};{x0:.1f}" keyTimes="{kt}" dur="{total}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0;1;1;1;1;0" keyTimes="0;{a:.4f};{t_typed:.4f};{t_hold:.4f};{b-.0001:.4f};{b:.4f}" calcMode="discrete" dur="{total}s" repeatCount="indefinite"/></rect>')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
-  <defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="{V4}"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="{V2}"/></linearGradient></defs>
-  {"".join(out)}
-</svg>'''
-
-
 # --------------------------------------------------------------------------- stack grid
-STACK = [("python", "Python"), ("typescript", "TypeScript"), ("javascript", "JavaScript"),
-         ("react", "React"), ("nodedotjs", "Node.js"), ("tailwindcss", "Tailwind"),
-         ("postgresql", "PostgreSQL"), ("supabase", "Supabase"), ("docker", "Docker"),
-         ("vite", "Vite"), ("figma", "Figma"), ("git", "Git")]
+CORE_TOOLS = [("react", "React"), ("typescript", "TypeScript"), ("tailwindcss", "Tailwind"),
+              ("vite", "Vite"), ("python", "Python"), ("nodedotjs", "Node.js"),
+              ("postgresql", "Postgres"), ("supabase", "Supabase"), ("docker", "Docker"),
+              ("git", "Git"), ("figma", "Figma")]
 
 
 # How each stack icon moves, in its own 24x24 icon space (centre 12,12).
@@ -157,69 +139,23 @@ def icon_motion(slug, inner):
     return inner
 
 
-def stack_grid():
-    """Big tiles: brand icon + name, with a wave of light rolling across the grid.
-    Icons are Simple Icons paths (CC0), stored in scripts/icons.json."""
-    icons = json.load(open(os.path.join(HERE, "icons.json")))
-    cols, tw, th, gap, pad = 6, 124, 118, 12, 18
-    w = pad * 2 + cols * tw + (cols - 1) * gap
-    rows = (len(STACK) + cols - 1) // cols
-    h = pad * 2 + rows * th + (rows - 1) * gap
-    tiles = []
-    for i, (slug, name) in enumerate(STACK):
-        c, r = i % cols, i // cols
-        x, y = pad + c * (tw + gap), pad + r * (th + gap)
-        delay = (c + r) * .18
-        tiles.append(f'''
-  <g transform="translate({x} {y})">
-    <rect width="{tw}" height="{th}" rx="16" fill="url(#tile)" stroke="url(#tileb)" stroke-width="1.2"/>
-    <rect width="{tw}" height="{th}" rx="16" fill="url(#tglow)" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.1;.2;.34;1" dur="6s" begin="{delay:.2f}s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="{tw/2-14}" y="0" width="28" height="2" rx="1" fill="{V2}" opacity=".8"/>
-    <g transform="translate({tw/2-20} 22) scale({40/24:.4f})">
-      <path d="{icons[slug]}" fill="{V1}" filter="url(#iglow)" opacity=".0">
-        <animate attributeName="opacity" values="0;.9;0" dur="3s" begin="{i*.25:.2f}s" repeatCount="indefinite"/></path>
-      {icon_motion(slug, f'<path d="{icons[slug]}" fill="url(#icon)"/>')}
-    </g>
-    <text x="{tw/2}" y="{th-22}" text-anchor="middle" font-family="{SANS}" font-size="14" font-weight="600" letter-spacing="1" fill="#EDE9FE">{esc(name)}</text>
-  </g>''')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
-  <defs>
-    {bg_defs("s")}
-    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1030" stop-opacity=".9"/><stop offset="1" stop-color="#0c0716" stop-opacity=".9"/></linearGradient>
-    <linearGradient id="tileb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{V2}" stop-opacity=".55"/><stop offset=".5" stop-color="#2a1f3d"/><stop offset="1" stop-color="{V1}" stop-opacity=".35"/></linearGradient>
-    <radialGradient id="tglow" cx=".5" cy="0" r="1"><stop offset="0" stop-color="{V1}" stop-opacity=".45"/><stop offset="1" stop-color="{V1}" stop-opacity="0"/></radialGradient>
-    <linearGradient id="icon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="{V4}"/><stop offset="1" stop-color="{V1}"/></linearGradient>
-    <clipPath id="frame"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="18"/></clipPath>
-    <filter id="iglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
-  </defs>
-  <g clip-path="url(#frame)">
-  {space_bg("s", w, h, seed=11, stars=30)}
-  </g>
-  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="18" fill="none" stroke="#2a1f3d" stroke-width="1.4"/>
-  {"".join(tiles)}
-</svg>'''
-
-
 # --------------------------------------------------------------------------- info blocks
 FACTS = [("LOCATION", "Samarkand, Uzbekistan"), ("TIMEZONE", "UTC+5"),
-         ("ROLE", "Full-stack developer"), ("BUILDS", "Web · Realtime · AI")]
+         ("ROLE", "Full-stack developer"), ("MAIN LANGUAGES", "TypeScript · Python")]
 
 
-def facts_strip(w=840, h=92):
+def facts_strip(w=840, h=74):
     """One glass panel of quick facts, split into cells, with a light running along its edge."""
     cw = w / len(FACTS)
     cells = []
     for i, (label, value) in enumerate(FACTS):
         cx = cw * i + cw / 2
         if i:
-            cells.append(f'<line x1="{cw*i:.0f}" y1="22" x2="{cw*i:.0f}" y2="{h-22}" stroke="#2a1f3d"/>')
+            cells.append(f'<line x1="{cw*i:.0f}" y1="20" x2="{cw*i:.0f}" y2="{h-20}" stroke="{BORDER}"/>')
         cells.append(
-            f'<text x="{cx:.0f}" y="38" text-anchor="middle" font-family="{MONO}" font-size="10.5" letter-spacing="3" fill="{V2}">{label}</text>'
-            f'<text x="{cx:.0f}" y="62" text-anchor="middle" font-family="{SANS}" font-size="15" font-weight="600" fill="#F5F3FF">{esc(value)}</text>'
-            f'<circle cx="{cx:.0f}" cy="{h-12}" r="2" fill="{V2}" opacity=".3">'
-            f'<animate attributeName="opacity" values=".2;1;.2" dur="2.4s" begin="{i*.6:.1f}s" repeatCount="indefinite"/></circle>')
+            f'<text x="{cx:.0f}" y="31" text-anchor="middle" font-family="{MONO}" font-size="10" letter-spacing="3" fill="{V2}">{label}</text>'
+            f'<text x="{cx:.0f}" y="53" text-anchor="middle" font-family="{SANS}" font-size="15" font-weight="600" fill="#F5F3FF">{esc(value)}</text>'
+            '')
     edge = f"M16,1 H{w-16} A15,15 0 0 1 {w-1},16 V{h-16} A15,15 0 0 1 {w-16},{h-1} H16 A15,15 0 0 1 1,{h-16} V16 A15,15 0 0 1 16,1 Z"
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
   <defs>
@@ -227,8 +163,8 @@ def facts_strip(w=840, h=92):
     <clipPath id="fr"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16"/></clipPath>
   </defs>
   <g clip-path="url(#fr)">{space_bg("f", w, h, seed=31, stars=14, streaks=())}</g>
-  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16" fill="none" stroke="#2a1f3d" stroke-width="1.4"/>
-  <path d="{edge}" pathLength="1000" fill="none" stroke="{V4}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="90 910">
+  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="{RADIUS}" fill="none" stroke="{BORDER}" stroke-width="1.2"/>
+  <path d="{edge}" pathLength="1000" fill="none" stroke="{V4}" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="70 930" opacity=".8">
     <animate attributeName="stroke-dashoffset" values="0;-1000" dur="9s" repeatCount="indefinite"/>
   </path>
   {"".join(cells)}
@@ -258,7 +194,7 @@ def _focus_icon(kind, x, y):
             f'<animateTransform attributeName="transform" type="rotate" values="0 {x+17} {y+13};90 {x+17} {y+13};90 {x+17} {y+13}" keyTimes="0;.3;1" dur="4s" repeatCount="indefinite"/></path>')
 
 
-def focus_cards(w=840, h=220):
+def focus_cards(w=840, h=214):
     """Three 'what I build' cards, drawn from the stack and the featured projects."""
     gap = 18
     cw = (w - 2 * gap) / 3
@@ -277,7 +213,7 @@ def focus_cards(w=840, h=220):
   <g transform="translate({x:.0f} 0)">
     <clipPath id="fc{i}"><rect x="1" y="1" width="{cw-2:.0f}" height="{h-2}" rx="16"/></clipPath>
     <g clip-path="url(#fc{i})">{space_bg(f"k{i}", cw, h, seed=40 + i, stars=10, streaks=())}</g>
-    <rect x="1" y="1" width="{cw-2:.0f}" height="{h-2}" rx="16" fill="none" stroke="url(#fb)" stroke-width="1.3"/>
+    <rect x="1" y="1" width="{cw-2:.0f}" height="{h-2}" rx="{RADIUS}" fill="none" stroke="{BORDER}" stroke-width="1.2"/>
     <rect x="22" y="1" width="46" height="2" rx="1" fill="{V2}">
       <animate attributeName="width" values="46;{cw-44:.0f};46" dur="5s" begin="{i*.8:.1f}s" repeatCount="indefinite"/>
     </rect>
@@ -288,11 +224,160 @@ def focus_cards(w=840, h=220):
     {"".join(pills)}
   </g>''')
     defs = "".join(bg_defs(f"k{i}") for i in range(3))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+    top = 20  # built-in breathing room above the cards
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {-top} {w} {h+top}" width="{w}" height="{h+top}">
   <defs>
     {defs}
     <linearGradient id="fb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{V2}" stop-opacity=".55"/><stop offset=".5" stop-color="#2a1f3d"/><stop offset="1" stop-color="{V1}" stop-opacity=".4"/></linearGradient>
     <linearGradient id="fi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="{V2}"/></linearGradient>
   </defs>
   {"".join(cards)}
+</svg>'''
+
+
+# --------------------------------------------------------------------------- heading divider
+def divider(light=False, w=840, h=26):
+    """Thin rule that sits under each real README heading: fades out at both ends so
+    it blends into the page, with a small star and a light pulse running outward."""
+    line, dot, star = ((V3, V1, V3) if light else (V2, "#fff", V4))
+    cx = w / 2
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+  <defs>
+    <linearGradient id="dl" x1="0" x2="1"><stop offset="0" stop-color="{line}" stop-opacity="0"/><stop offset=".5" stop-color="{line}" stop-opacity=".8"/><stop offset="1" stop-color="{line}" stop-opacity="0"/></linearGradient>
+    <filter id="ds" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter>
+  </defs>
+  <rect x="{cx-260}" y="{h/2-.6}" width="520" height="1.2" fill="url(#dl)"/>
+  <ellipse cy="{h/2}" rx="16" ry="1.8" fill="{dot}" filter="url(#ds)">
+    <animate attributeName="cx" values="{cx-14};{cx-240}" dur="3.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0" dur="3.2s" repeatCount="indefinite"/></ellipse>
+  <ellipse cy="{h/2}" rx="16" ry="1.8" fill="{dot}" filter="url(#ds)">
+    <animate attributeName="cx" values="{cx+14};{cx+240}" dur="3.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0" dur="3.2s" repeatCount="indefinite"/></ellipse>
+  <path d="M{cx},{h/2-6} Q{cx+1},{h/2-1} {cx+6},{h/2} Q{cx+1},{h/2+1} {cx},{h/2+6} Q{cx-1},{h/2+1} {cx-6},{h/2} Q{cx-1},{h/2-1} {cx},{h/2-6}Z" fill="{star}">
+    <animate attributeName="opacity" values="1;.4;1" dur="2.4s" repeatCount="indefinite"/></path>
+</svg>'''
+
+
+# --------------------------------------------------------------------------- tagline
+def tagline(phrases, light=False, w=840, h=48, size=18):
+    """Typed, deleted and retyped phrases, centred, with a caret that follows the text.
+    Monospace, so each phrase's width is known: len * size * 0.6. The light variant
+    uses deep violet so it stays readable on GitHub's white theme."""
+    g0, g1, g2, caret = (("#5B21B6", "#3B0764", "#6D28D9", V3) if light
+                         else (V4, "#fff", V2, V2))
+    cw = size * 0.6
+    seg = 4.2
+    total = seg * len(phrases)
+    out = []
+    for i, ph in enumerate(phrases):
+        tw = len(ph) * cw
+        x0 = w / 2 - tw / 2
+        a, b = i * seg / total, (i + 1) * seg / total
+        typed, hold = a + 1.4 / total, a + 3.4 / total
+        kt = f"0;{a:.4f};{typed:.4f};{hold:.4f};{b - .0001:.4f};1"
+        out.append(
+            f'<clipPath id="tc{i}"><rect x="{x0-2:.1f}" y="0" height="{h}" width="0">'
+            f'<animate attributeName="width" values="0;0;{tw+4:.1f};{tw+4:.1f};0;0" keyTimes="{kt}" dur="{total}s" repeatCount="indefinite"/></rect></clipPath>'
+            f'<text x="{x0:.1f}" y="{h/2+size*.35:.1f}" clip-path="url(#tc{i})" font-family="{MONO}" font-size="{size}" fill="url(#tg)" xml:space="preserve">{esc(ph)}</text>'
+            f'<rect y="{h/2-size*.55:.1f}" width="2.5" height="{size*1.15:.1f}" fill="{caret}" opacity="0">'
+            f'<animate attributeName="x" values="{x0:.1f};{x0:.1f};{x0+tw+3:.1f};{x0+tw+3:.1f};{x0:.1f};{x0:.1f}" keyTimes="{kt}" dur="{total}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;1;1;1;1;0" keyTimes="0;{a:.4f};{typed:.4f};{hold:.4f};{b-.0001:.4f};{b:.4f}" calcMode="discrete" dur="{total}s" repeatCount="indefinite"/></rect>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+  <defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="{g0}"/><stop offset=".5" stop-color="{g1}"/><stop offset="1" stop-color="{g2}"/></linearGradient></defs>
+  {"".join(out)}
+</svg>'''
+
+
+# --------------------------------------------------------------------------- core tools row
+def tools_row(w=840, h=86):
+    """Compact row of core tools: small animated brand icons with short labels."""
+    icons = json.load(open(os.path.join(HERE, "icons.json")))
+    n = len(CORE_TOOLS)
+    pad = 18
+    cell = (w - 2 * pad) / n
+    items = []
+    for i, (slug, name) in enumerate(CORE_TOOLS):
+        cx = pad + cell * i + cell / 2
+        items.append(f'''
+  <g transform="translate({cx-13:.1f} 17) scale({26/24:.4f})">
+    <path d="{icons[slug]}" fill="{V1}" filter="url(#iglow)" opacity="0">
+      <animate attributeName="opacity" values="0;.8;0" dur="3s" begin="{i*.27:.2f}s" repeatCount="indefinite"/></path>
+    {icon_motion(slug, f'<path d="{icons[slug]}" fill="url(#icon)"/>')}
+  </g>
+  <text x="{cx:.1f}" y="{h-16}" text-anchor="middle" font-family="{SANS}" font-size="11" font-weight="500" fill="#CFC8E6">{esc(name)}</text>''')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+  <defs>
+    {bg_defs("t")}
+    <clipPath id="fr"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="{RADIUS}"/></clipPath>
+    <linearGradient id="icon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="{V4}"/><stop offset="1" stop-color="{V1}"/></linearGradient>
+    <filter id="iglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
+  </defs>
+  <g clip-path="url(#fr)">{space_bg("t", w, h, seed=11, stars=12, streaks=())}</g>
+  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="{RADIUS}" fill="none" stroke="{BORDER}" stroke-width="1.2"/>
+  {"".join(items)}
+</svg>'''
+
+
+# --------------------------------------------------------------------------- project card
+def project_card(name, num, desc, tags, w=420, h=200, seed=0):
+    """One project: number, name, a plain one-line description (wrapped to two lines),
+    tags and an explicit repo path, on the shared charcoal panel."""
+    pills, px = [], 24
+    for t in tags:
+        tw = len(t) * 7 + 20
+        pills.append(f'<rect x="{px:.0f}" y="128" width="{tw:.0f}" height="22" rx="11" fill="{V1}" fill-opacity=".12" stroke="{V1}" stroke-opacity=".4"/>'
+                     f'<text x="{px+tw/2:.0f}" y="143" text-anchor="middle" font-family="{MONO}" font-size="11" fill="{V4}">{esc(t)}</text>')
+        px += tw + 6
+    orbit = "M300,34 a56,13 0 1,0 112,0 a56,13 0 1,0 -112,0"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+  <defs>
+    {bg_defs("c")}
+    <clipPath id="card"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="{RADIUS}"/></clipPath>
+    <linearGradient id="orb" x1="0" x2="1"><stop offset="0" stop-color="{V2}" stop-opacity=".05"/><stop offset=".7" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="{V2}" stop-opacity=".2"/></linearGradient>
+  </defs>
+  <g clip-path="url(#card)">
+    {space_bg("c", w, h, seed=20 + seed, stars=12, streaks=())}
+    <g transform="rotate(-14 356 34)">
+      <path d="{orbit}" fill="none" stroke="url(#orb)" stroke-width="1.2"/>
+      <circle r="2.4" fill="#fff"><animateMotion dur="{6 + seed*.7:.1f}s" repeatCount="indefinite" path="{orbit}"/></circle>
+    </g>
+  </g>
+  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="{RADIUS}" fill="none" stroke="{BORDER}" stroke-width="1.2"/>
+  <rect x="24" y="1" width="44" height="2" rx="1" fill="{V2}"/>
+  <text x="24" y="38" font-family="{MONO}" font-size="10.5" letter-spacing="3" fill="{V2}">{num}</text>
+  <text x="24" y="68" font-family="{SANS}" font-size="20" font-weight="600" fill="#F5F3FF">{esc(name)}</text>
+  <text font-family="{SANS}" font-size="13" fill="#B5AECB">
+    <tspan x="24" y="94">{esc(desc[0])}</tspan><tspan x="24" y="112">{esc(desc[1])}</tspan>
+  </text>
+  {"".join(pills)}
+  <line x1="24" y1="166" x2="{w-24}" y2="166" stroke="{BORDER}"/>
+  <text x="24" y="186" font-family="{MONO}" font-size="10.5" fill="#8F88A8">BaratovAbdulaziz/<tspan fill="{V4}">{esc(name)}</tspan></text>
+  <text x="{w-24}" y="186" text-anchor="end" font-family="{SANS}" font-size="12" font-weight="600" fill="{V2}">Open repo ↗</text>
+</svg>'''
+
+
+# --------------------------------------------------------------------------- footer
+def footer_panel(w=840, h=190):
+    """Dark closing panel: the hero echoed softly. A violet glow and a faint diagonal
+    light sweep sit behind the NOON2DEV wordmark."""
+    cx = w / 2
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+  <defs>
+    {bg_defs("z", glow=GLOW_FOOTER)}
+    <clipPath id="fr"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="{RADIUS}"/></clipPath>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{V1}" stop-opacity=".38"/><stop offset=".6" stop-color="{V3}" stop-opacity=".08"/><stop offset="1" stop-color="{V3}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sweep" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="{V4}" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <g clip-path="url(#fr)">
+    {space_bg("z", w, h, seed=77, stars=18, streaks=("tl", "br"))}
+    <ellipse cx="{cx}" cy="{h/2}" rx="300" ry="90" fill="url(#halo)">
+      <animate attributeName="opacity" values=".7;1;.7" dur="6s" repeatCount="indefinite"/>
+    </ellipse>
+    <rect x="-300" y="-40" width="180" height="{h+80}" fill="url(#sweep)" transform="skewX(-28)">
+      <animate attributeName="x" values="-300;-300;{w+300}" keyTimes="0;.4;1" dur="9s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="{RADIUS}" fill="none" stroke="{BORDER}" stroke-width="1.2"/>
+  <text x="{cx+5}" y="{h/2+6}" text-anchor="middle" font-family="{SANS}" font-size="26" letter-spacing="11"><tspan fill="#F5F3FF">NOON2</tspan><tspan fill="{V2}">DEV</tspan></text>
+  <text x="{cx}" y="{h/2+34}" text-anchor="middle" font-family="{MONO}" font-size="11" letter-spacing="1" fill="#8F88A8">web apps · realtime systems · AI tools</text>
 </svg>'''

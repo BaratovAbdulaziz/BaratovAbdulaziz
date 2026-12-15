@@ -1,68 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" width="420" height="214">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" width="420" height="200">
   <defs>
-    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120b1f"/><stop offset="1" stop-color="#08050e"/></linearGradient>
-    <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9F7AEA" stop-opacity=".25"/><stop offset=".6" stop-color="#2a1f3d"/><stop offset="1" stop-color="#9F7AEA" stop-opacity=".7"/></linearGradient>
-    <radialGradient id="glow" cx="1" cy="0" r="1"><stop offset="0" stop-color="#9F7AEA" stop-opacity=".28"/><stop offset=".6" stop-color="#9F7AEA" stop-opacity="0"/></radialGradient>
-    <linearGradient id="orb" x1="0" x2="1"><stop offset="0" stop-color="#9F7AEA" stop-opacity=".1"/><stop offset=".7" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#9F7AEA" stop-opacity=".3"/></linearGradient>
-    <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <clipPath id="card"><rect x="1" y="1" width="418" height="212" rx="14"/></clipPath>
     
-    <linearGradient id="cbase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f0820"/><stop offset=".55" stop-color="#07040d"/><stop offset="1" stop-color="#0d0619"/></linearGradient>
-    <radialGradient id="cneb1" cx=".12" cy="0" r=".9"><stop offset="0" stop-color="#7C3AED" stop-opacity=".32"/><stop offset=".5" stop-color="#7C3AED" stop-opacity=".06"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient>
-    <radialGradient id="cneb2" cx="1" cy="1" r=".8"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".28"/><stop offset=".55" stop-color="#8B5CF6" stop-opacity=".04"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cbase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15131b"/><stop offset=".55" stop-color="#0e0d12"/><stop offset="1" stop-color="#121019"/></linearGradient>
+    <radialGradient id="cneb1" cx=".12" cy="0" r=".9"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.128"/><stop offset=".5" stop-color="#7C3AED" stop-opacity="0.024"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cneb2" cx="1" cy="1" r=".8"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.112"/><stop offset=".55" stop-color="#8B5CF6" stop-opacity="0.016"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
     <linearGradient id="cstreak" x1="0" x2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0"/><stop offset=".55" stop-color="#A78BFA" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
     <filter id="cblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+    <clipPath id="card"><rect x="1" y="1" width="418" height="198" rx="16"/></clipPath>
+    <linearGradient id="orb" x1="0" x2="1"><stop offset="0" stop-color="#A78BFA" stop-opacity=".05"/><stop offset=".7" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#A78BFA" stop-opacity=".2"/></linearGradient>
   </defs>
   <g clip-path="url(#card)">
-    <rect width="420" height="214" fill="url(#cbase)"/>
-  <rect width="420" height="214" fill="url(#cneb1)"/>
-  <rect width="420" height="214" fill="url(#cneb2)"/>
-  <path d="M231,234 C315,193 378,154 440,90" fill="none" stroke="url(#cstreak)" stroke-width="7" opacity=".35" filter="url(#cblur)"/>
-  <path d="M231,234 C315,193 378,154 440,90" fill="none" stroke="url(#cstreak)" stroke-width="1" opacity=".55"/>
-  <path d="M231,234 C315,193 378,154 440,90" pathLength="1000" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="50 1100"><animate attributeName="stroke-dashoffset" values="50;-1000;-1000" keyTimes="0;.6;1" dur="9s" begin="2.8s" repeatCount="indefinite"/></path>
-  <circle cx="391" cy="185" r="0.6" fill="#E9D5FF" opacity="0.27"><animate attributeName="opacity" values="0.27;0.68;0.27" dur="4.0s" begin="2.1s" repeatCount="indefinite"/></circle>
-  <circle cx="61" cy="46" r="0.9" fill="#E9D5FF" opacity="0.19"><animate attributeName="opacity" values="0.19;0.47;0.19" dur="4.1s" begin="0.1s" repeatCount="indefinite"/></circle>
-  <circle cx="43" cy="149" r="0.9" fill="#E9D5FF" opacity="0.25"><animate attributeName="opacity" values="0.25;0.63;0.25" dur="5.1s" begin="1.4s" repeatCount="indefinite"/></circle>
-  <circle cx="31" cy="163" r="1.0" fill="#E9D5FF" opacity="0.28"><animate attributeName="opacity" values="0.28;0.71;0.28" dur="4.7s" begin="3.9s" repeatCount="indefinite"/></circle>
-  <circle cx="155" cy="158" r="0.8" fill="#E9D5FF" opacity="0.27"><animate attributeName="opacity" values="0.27;0.66;0.27" dur="4.8s" begin="1.3s" repeatCount="indefinite"/></circle>
-  <circle cx="43" cy="102" r="1.1" fill="#E9D5FF" opacity="0.27"><animate attributeName="opacity" values="0.27;0.67;0.27" dur="4.1s" begin="2.6s" repeatCount="indefinite"/></circle>
-  <circle cx="82" cy="43" r="0.8" fill="#E9D5FF" opacity="0.32"><animate attributeName="opacity" values="0.32;0.80;0.32" dur="3.2s" begin="0.5s" repeatCount="indefinite"/></circle>
-  <circle cx="48" cy="16" r="0.7" fill="#E9D5FF" opacity="0.27"><animate attributeName="opacity" values="0.27;0.67;0.27" dur="5.4s" begin="1.3s" repeatCount="indefinite"/></circle>
-  <circle cx="157" cy="65" r="0.8" fill="#E9D5FF" opacity="0.31"><animate attributeName="opacity" values="0.31;0.78;0.31" dur="4.4s" begin="1.0s" repeatCount="indefinite"/></circle>
-  <circle cx="51" cy="163" r="1.1" fill="#E9D5FF" opacity="0.32"><animate attributeName="opacity" values="0.32;0.81;0.32" dur="3.3s" begin="2.2s" repeatCount="indefinite"/></circle>
-  <circle cx="379" cy="125" r="1.4" fill="#E9D5FF" opacity="0.18"><animate attributeName="opacity" values="0.18;0.44;0.18" dur="5.9s" begin="0.2s" repeatCount="indefinite"/></circle>
-  <circle cx="176" cy="13" r="1.2" fill="#E9D5FF" opacity="0.29"><animate attributeName="opacity" values="0.29;0.73;0.29" dur="5.9s" begin="3.2s" repeatCount="indefinite"/></circle>
-  <circle cx="391" cy="115" r="1.4" fill="#E9D5FF" opacity="0.30"><animate attributeName="opacity" values="0.30;0.76;0.30" dur="3.7s" begin="3.9s" repeatCount="indefinite"/></circle>
-  <circle cx="160" cy="46" r="0.6" fill="#E9D5FF" opacity="0.24"><animate attributeName="opacity" values="0.24;0.61;0.24" dur="3.2s" begin="3.7s" repeatCount="indefinite"/></circle>
-  <circle cx="392" cy="51" r="0.6" fill="#E9D5FF" opacity="0.26"><animate attributeName="opacity" values="0.26;0.64;0.26" dur="3.1s" begin="2.2s" repeatCount="indefinite"/></circle>
-  <circle cx="336" cy="58" r="0.9" fill="#E9D5FF" opacity="0.34"><animate attributeName="opacity" values="0.34;0.85;0.34" dur="4.1s" begin="1.4s" repeatCount="indefinite"/></circle>
-  <circle cx="369" cy="169" r="1.3" fill="#E9D5FF" opacity="0.29"><animate attributeName="opacity" values="0.29;0.73;0.29" dur="3.9s" begin="2.8s" repeatCount="indefinite"/></circle>
-  <circle cx="343" cy="135" r="0.7" fill="#E9D5FF" opacity="0.20"><animate attributeName="opacity" values="0.20;0.51;0.20" dur="3.9s" begin="3.1s" repeatCount="indefinite"/></circle>
-    <rect width="420" height="214" fill="url(#glow)"/>
-    <g transform="rotate(-14 352 32)">
-      <path d="M292,32 a60,14 0 1,0 120,0 a60,14 0 1,0 -120,0" fill="none" stroke="url(#orb)" stroke-width="1.3"/>
-      <circle r="2.6" fill="#fff" filter="url(#soft)"><animateMotion dur="7.1s" repeatCount="indefinite" path="M292,32 a60,14 0 1,0 120,0 a60,14 0 1,0 -120,0"/></circle>
+    <rect width="420" height="200" fill="url(#cbase)"/>
+  <rect width="420" height="200" fill="url(#cneb1)"/>
+  <rect width="420" height="200" fill="url(#cneb2)"/>
+  <circle cx="382" cy="183" r="1.2" fill="#E9D5FF" opacity="0.11"><animate attributeName="opacity" values="0.11;0.28;0.11" dur="4.6s" begin="1.7s" repeatCount="indefinite"/></circle>
+  <circle cx="222" cy="32" r="0.7" fill="#E9D5FF" opacity="0.16"><animate attributeName="opacity" values="0.16;0.41;0.16" dur="3.3s" begin="1.8s" repeatCount="indefinite"/></circle>
+  <circle cx="18" cy="24" r="1.1" fill="#E9D5FF" opacity="0.16"><animate attributeName="opacity" values="0.16;0.40;0.16" dur="4.3s" begin="2.9s" repeatCount="indefinite"/></circle>
+  <circle cx="153" cy="19" r="1.1" fill="#E9D5FF" opacity="0.18"><animate attributeName="opacity" values="0.18;0.46;0.18" dur="4.8s" begin="2.5s" repeatCount="indefinite"/></circle>
+  <circle cx="400" cy="75" r="1.1" fill="#E9D5FF" opacity="0.15"><animate attributeName="opacity" values="0.15;0.38;0.15" dur="4.5s" begin="2.6s" repeatCount="indefinite"/></circle>
+  <circle cx="135" cy="24" r="0.9" fill="#E9D5FF" opacity="0.20"><animate attributeName="opacity" values="0.20;0.50;0.20" dur="4.6s" begin="1.8s" repeatCount="indefinite"/></circle>
+  <circle cx="268" cy="41" r="0.6" fill="#E9D5FF" opacity="0.15"><animate attributeName="opacity" values="0.15;0.36;0.15" dur="5.4s" begin="0.8s" repeatCount="indefinite"/></circle>
+  <circle cx="54" cy="26" r="0.5" fill="#E9D5FF" opacity="0.14"><animate attributeName="opacity" values="0.14;0.35;0.14" dur="4.5s" begin="3.3s" repeatCount="indefinite"/></circle>
+  <circle cx="142" cy="76" r="0.7" fill="#E9D5FF" opacity="0.14"><animate attributeName="opacity" values="0.14;0.36;0.14" dur="5.2s" begin="2.2s" repeatCount="indefinite"/></circle>
+  <circle cx="112" cy="28" r="1.1" fill="#E9D5FF" opacity="0.20"><animate attributeName="opacity" values="0.20;0.50;0.20" dur="5.4s" begin="1.0s" repeatCount="indefinite"/></circle>
+  <circle cx="228" cy="177" r="1.0" fill="#E9D5FF" opacity="0.23"><animate attributeName="opacity" values="0.23;0.58;0.23" dur="3.1s" begin="3.9s" repeatCount="indefinite"/></circle>
+  <circle cx="31" cy="85" r="0.5" fill="#E9D5FF" opacity="0.21"><animate attributeName="opacity" values="0.21;0.53;0.21" dur="4.9s" begin="3.9s" repeatCount="indefinite"/></circle>
+    <g transform="rotate(-14 356 34)">
+      <path d="M300,34 a56,13 0 1,0 112,0 a56,13 0 1,0 -112,0" fill="none" stroke="url(#orb)" stroke-width="1.2"/>
+      <circle r="2.4" fill="#fff"><animateMotion dur="8.1s" repeatCount="indefinite" path="M300,34 a56,13 0 1,0 112,0 a56,13 0 1,0 -112,0"/></circle>
     </g>
-    <rect x="-200" y="-20" width="120" height="260" fill="url(#sh)" transform="skewX(-20)">
-      <animate attributeName="x" values="-200;-200;640" keyTimes="0;.55;1" dur="9.7s" repeatCount="indefinite"/>
-    </rect>
   </g>
-  <rect x="1" y="1" width="418" height="212" rx="14" fill="none" stroke="url(#bd)" stroke-width="1.4"/>
-  <rect x="28" y="1" width="60" height="2" rx="1" fill="#9F7AEA">
-    <animate attributeName="width" values="60;120;60" dur="4s" repeatCount="indefinite"/>
-  </rect>
-  <path d="M404,20 Q405.08,24.92 410,26 Q405.08,27.08 404,32 Q402.92,27.08 398,26 Q402.92,24.92 404,20Z" fill="#fff" filter="url(#soft)">
-    <animate attributeName="opacity" values="1;.35;1" dur="2.6s" begin="1.2s" repeatCount="indefinite"/>
-  </path>
-  <text x="28" y="40" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="11" letter-spacing="3" fill="#9F7AEA">PROJECT 04</text>
-  <text x="28" y="76" font-family="-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="22" font-weight="600" fill="#F5F3FF">split-evenly</text>
-  <text font-family="-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.5" fill="#a59ec2">
-    <tspan x="28" y="108">Full-stack expense splitting app —</tspan><tspan x="28" y="128">React + TS frontend, Supabase backend.</tspan>
+  <rect x="1" y="1" width="418" height="198" rx="16" fill="none" stroke="#2b2638" stroke-width="1.2"/>
+  <rect x="24" y="1" width="44" height="2" rx="1" fill="#A78BFA"/>
+  <text x="24" y="38" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="10.5" letter-spacing="3" fill="#A78BFA">04 · FULL-STACK</text>
+  <text x="24" y="68" font-family="-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="20" font-weight="600" fill="#F5F3FF">split-evenly</text>
+  <text font-family="-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13" fill="#B5AECB">
+    <tspan x="24" y="94">Web app for splitting shared expenses</tspan><tspan x="24" y="112">equally between group members.</tspan>
   </text>
-  <rect x="28" y="160" width="58" height="24" rx="12" fill="#9F7AEA" fill-opacity=".12" stroke="#9F7AEA" stroke-opacity=".45"/><text x="57" y="176" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#C4B5FD">React</text><rect x="94.5" y="160" width="95" height="24" rx="12" fill="#9F7AEA" fill-opacity=".12" stroke="#9F7AEA" stroke-opacity=".45"/><text x="142" y="176" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#C4B5FD">TypeScript</text><rect x="197.5" y="160" width="80" height="24" rx="12" fill="#9F7AEA" fill-opacity=".12" stroke="#9F7AEA" stroke-opacity=".45"/><text x="238" y="176" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#C4B5FD">Supabase</text><rect x="285.9" y="160" width="80" height="24" rx="12" fill="#9F7AEA" fill-opacity=".12" stroke="#9F7AEA" stroke-opacity=".45"/><text x="326" y="176" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#C4B5FD">Tailwind</text>
-  <g font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#A78BFA">
-    <text x="392" y="200" text-anchor="end">view repo</text>
-    <text x="396" y="200">→<animateTransform attributeName="transform" type="translate" values="0,0;4,0;0,0" dur="1.6s" repeatCount="indefinite"/></text>
-  </g>
+  <rect x="24" y="128" width="55" height="22" rx="11" fill="#8B5CF6" fill-opacity=".12" stroke="#8B5CF6" stroke-opacity=".4"/><text x="52" y="143" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#C4B5FD">React</text><rect x="85" y="128" width="90" height="22" rx="11" fill="#8B5CF6" fill-opacity=".12" stroke="#8B5CF6" stroke-opacity=".4"/><text x="130" y="143" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#C4B5FD">TypeScript</text><rect x="181" y="128" width="76" height="22" rx="11" fill="#8B5CF6" fill-opacity=".12" stroke="#8B5CF6" stroke-opacity=".4"/><text x="219" y="143" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#C4B5FD">Supabase</text><rect x="263" y="128" width="76" height="22" rx="11" fill="#8B5CF6" fill-opacity=".12" stroke="#8B5CF6" stroke-opacity=".4"/><text x="301" y="143" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#C4B5FD">Tailwind</text>
+  <line x1="24" y1="166" x2="396" y2="166" stroke="#2b2638"/>
+  <text x="24" y="186" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="10.5" fill="#8F88A8">BaratovAbdulaziz/<tspan fill="#C4B5FD">split-evenly</tspan></text>
+  <text x="396" y="186" text-anchor="end" font-family="-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#A78BFA">Open repo ↗</text>
 </svg>

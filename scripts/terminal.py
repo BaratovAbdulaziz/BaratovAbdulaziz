@@ -17,12 +17,12 @@ import cosmic
 from cosmic import V1, V2, V3, V4, MONO, SANS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-W, H = 840, 380
+W, H = 840, 340
 T = 27.0                       # one full loop
 SCENES = [(0, 8.5), (8.5, 18), (18, 27)]
 X0, Y0, LH = 40, 96, 26        # text origin and line height
 CW = 8.7                       # monospace char width at 14.5px
-PANEL_CX, PANEL_CY = 692, 212  # centre of the right-hand visual
+PANEL_CX, PANEL_CY = 692, 196  # centre of the right-hand visual
 
 DISC = ' calcMode="discrete"'
 P, WH, G, S, K = V2, "#F5F3FF", "#8b84a6", "#C4B5FD", "#E9D5FF"
@@ -52,26 +52,25 @@ def scene_fade(a, b, f=.45):
 
 # --------------------------------------------------------------------------- left: typed lines
 SCRIPT = [
+    # whoami: who, and the one-line motto. Role and location live in the facts strip.
     [("cmd", [("❯ ", P), ("whoami", WH)]),
      ("out", [("Abdulaziz Baratov", WH), ("  ·  aka ", G), ("noon2dev", P)]),
-     ("out", [("Full-stack developer", S), (" · ", G), ("Samarkand, UZ", S)]),
      ("gap", []),
      ("cmd", [("❯ ", P), ("echo ", WH), ("$MOTTO", K)]),
      ("out", [('"from concept to ship ✦"', S)])],
-    [("cmd", [("❯ ", P), ("cat ", WH), ("profile.json", S)]),
+    # profile: how the work splits across the stack
+    [("cmd", [("❯ ", P), ("cat ", WH), ("stack.json", S)]),
      ("out", [("{", G)]),
-     ("out", [('  "role"', K), (":  ", G), ('"Full-Stack Developer"', S), (",", G)]),
-     ("out", [('  "front"', K), (": ", G), ('["React", "TypeScript", "Tailwind"]', S), (",", G)]),
-     ("out", [('  "back"', K), (":  ", G), ('["Python", "Node.js", "PostgreSQL"]', S), (",", G)]),
-     ("out", [('  "tools"', K), (": ", G), ('["Docker", "Supabase", "Figma"]', S)]),
+     ("out", [('  "web"', K), (":      ", G), ('["React", "TypeScript"]', S), (",", G)]),
+     ("out", [('  "realtime"', K), (": ", G), ('["Node.js", "WebSocket"]', S), (",", G)]),
+     ("out", [('  "ai"', K), (":       ", G), ('["Python", "OpenRouter"]', S)]),
      ("out", [("}", G)])],
-    [("cmd", [("❯ ", P), ("ls ", WH), ("~/projects", S)]),
-     ("out", [("▸ emotion-link-signaling", K), ("   ▸ no-borders", K)]),
-     ("out", [("▸ ridges", K), ("                   ▸ split-evenly", K)]),
+    # status: an invitation to get in touch
+    [("cmd", [("❯ ", P), ("ping ", WH), ("noon2dev", S)]),
+     ("out", [("✓ ", "#86EFAC"), ("online", WH), (" · replies on Telegram", G)]),
      ("gap", []),
-     ("cmd", [("❯ ", P), ("ping ", WH), ("samarkand.uz", S)]),
-     ("out", [("64 bytes from ", G), ("39.65°N 66.96°E", S), (": time=UTC+5", G)]),
-     ("out", [("✓ ", "#86EFAC"), ("online, building things", WH)])],
+     ("cmd", [("❯ ", P), ("open ", WH), ("./contact", S)]),
+     ("out", [("↓ scroll to the bottom", G)])],
 ]
 
 
@@ -182,7 +181,7 @@ def build(logo_path):
     tabs = "".join(
         f'<g>{anim("opacity", [(a, .35), (a + .01, 1), (b - .01, 1), (b, .35)], DISC) if a else anim("opacity", [(0, 1), (b, 1), (b + .01, .35), (T - .01, .35), (T, 1)], DISC)}'
         f'<text x="{x}" y="33" font-family="{MONO}" font-size="11.5" fill="{V4}">{name}</text></g>'
-        for (a, b), x, name in zip(SCENES, (590, 668, 746), ("whoami", "profile", "status")))
+        for (a, b), x, name in zip(SCENES, (590, 668, 746), ("whoami", "stack", "status")))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   <defs>
     {cosmic.bg_defs("w")}
@@ -201,15 +200,15 @@ def build(logo_path):
   {cosmic.space_bg("w", W, H, seed=3, stars=34, streaks=())}
   <rect width="{W}" height="51" fill="#0b0614" opacity=".55"/>
   </g>
-  <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="16" fill="none" stroke="url(#bd)" stroke-width="1.5"/>
+  <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="{cosmic.RADIUS}" fill="none" stroke="{cosmic.BORDER}" stroke-width="1.2"/>
   <circle cx="30" cy="28" r="5.5" fill="{V3}"/><circle cx="48" cy="28" r="5.5" fill="{V1}"/><circle cx="66" cy="28" r="5.5" fill="{V4}"/>
   <text x="96" y="33" font-family="{MONO}" font-size="12" fill="#6f6890" letter-spacing="1">noon2dev@samarkand: ~</text>
   {tabs}
-  <rect x="1" y="51" width="{W-2}" height="1" fill="#241a36"/>
+  <rect x="1" y="51" width="{W-2}" height="1" fill="{cosmic.BORDER}"/>
   <rect x="1" y="51" height="2" fill="url(#prog)" width="0">
     {anim("width", sum(([(a, 0), (b - .02, W - 2), (b, 0)] for a, b in SCENES), []))}
   </rect>
-  <line x1="548" y1="76" x2="548" y2="{H-30}" stroke="#2a1f3d"/>
+  <line x1="548" y1="76" x2="548" y2="{H-30}" stroke="{cosmic.BORDER}"/>
   <g font-family="{MONO}" font-size="14.5">
     {lines}
   </g>

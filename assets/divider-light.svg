@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 26" width="840" height="26">
+  <defs>
+    <linearGradient id="dl" x1="0" x2="1"><stop offset="0" stop-color="#7C3AED" stop-opacity="0"/><stop offset=".5" stop-color="#7C3AED" stop-opacity=".8"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></linearGradient>
+    <filter id="ds" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter>
+  </defs>
+  <rect x="160.0" y="12.4" width="520" height="1.2" fill="url(#dl)"/>
+  <ellipse cy="13.0" rx="16" ry="1.8" fill="#8B5CF6" filter="url(#ds)">
+    <animate attributeName="cx" values="406.0;180.0" dur="3.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0" dur="3.2s" repeatCount="indefinite"/></ellipse>
+  <ellipse cy="13.0" rx="16" ry="1.8" fill="#8B5CF6" filter="url(#ds)">
+    <animate attributeName="cx" values="434.0;660.0" dur="3.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0" dur="3.2s" repeatCount="indefinite"/></ellipse>
+  <path d="M420.0,7.0 Q421.0,12.0 426.0,13.0 Q421.0,14.0 420.0,19.0 Q419.0,14.0 414.0,13.0 Q419.0,12.0 420.0,7.0Z" fill="#7C3AED">
+    <animate attributeName="opacity" values="1;.4;1" dur="2.4s" repeatCount="indefinite"/></path>
+</svg>

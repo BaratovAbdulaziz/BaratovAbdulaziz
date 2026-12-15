@@ -1,18 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 150" width="840" height="150">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 190" width="840" height="190">
   <defs>
-    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-    <linearGradient id="w1" x1="0" x2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0"/><stop offset=".5" stop-color="#A78BFA"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient>
+    
+    <linearGradient id="zbase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15131b"/><stop offset=".55" stop-color="#0e0d12"/><stop offset="1" stop-color="#121019"/></linearGradient>
+    <radialGradient id="zneb1" cx=".12" cy="0" r=".9"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.256"/><stop offset=".5" stop-color="#7C3AED" stop-opacity="0.048"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient>
+    <radialGradient id="zneb2" cx="1" cy="1" r=".8"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.224"/><stop offset=".55" stop-color="#8B5CF6" stop-opacity="0.032"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="zstreak" x1="0" x2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0"/><stop offset=".55" stop-color="#A78BFA" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+    <filter id="zblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+    <clipPath id="fr"><rect x="1" y="1" width="838" height="188" rx="16"/></clipPath>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".38"/><stop offset=".6" stop-color="#7C3AED" stop-opacity=".08"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sweep" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#C4B5FD" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
   </defs>
-  <path d="M0,120 C220,60 420,150 840,40" fill="none" stroke="url(#w1)" stroke-width="6" filter="url(#glow)" opacity=".55"/>
-  <path d="M0,120 C220,60 420,150 840,40" fill="none" stroke="url(#w1)" stroke-width="1.4" stroke-dasharray="180 420">
-    <animate attributeName="stroke-dashoffset" values="600;0" dur="6s" repeatCount="indefinite"/>
-  </path>
-  <path d="M0,70 C260,140 560,30 840,118" fill="none" stroke="url(#w1)" stroke-width="1" opacity=".7" stroke-dasharray="140 360">
-    <animate attributeName="stroke-dashoffset" values="0;500" dur="8s" repeatCount="indefinite"/>
-  </path>
-  <text x="424" y="86" text-anchor="middle" font-family="-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="20" letter-spacing="9"><tspan fill="#F5F3FF">NOON2</tspan><tspan fill="#A78BFA">DEV</tspan></text>
-  <text x="420" y="110" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#7d76a0" letter-spacing="1">React + TypeScript on the front · Python + Node.js on the back</text>
-  <path d="M530,56 Q531.08,60.92 536,62 Q531.08,63.08 530,68 Q528.92,63.08 524,62 Q528.92,60.92 530,56Z" fill="#fff" filter="url(#soft)">
-    <animate attributeName="opacity" values="1;.35;1" dur="2.6s" begin="0s" repeatCount="indefinite"/>
-  </path>
+  <g clip-path="url(#fr)">
+    <rect width="840" height="190" fill="url(#zbase)"/>
+  <rect width="840" height="190" fill="url(#zneb1)"/>
+  <rect width="840" height="190" fill="url(#zneb2)"/>
+  <path d="M-20,118 C101,66 185,23 286,-20" fill="none" stroke="url(#zstreak)" stroke-width="7" opacity=".35" filter="url(#zblur)"/>
+  <path d="M-20,118 C101,66 185,23 286,-20" fill="none" stroke="url(#zstreak)" stroke-width="1" opacity=".55"/>
+  <path d="M-20,118 C101,66 185,23 286,-20" pathLength="1000" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="50 1100"><animate attributeName="stroke-dashoffset" values="50;-1000;-1000" keyTimes="0;.6;1" dur="7s" begin="2.4s" repeatCount="indefinite"/></path>
+  <path d="M462,210 C630,171 756,137 860,80" fill="none" stroke="url(#zstreak)" stroke-width="7" opacity=".35" filter="url(#zblur)"/>
+  <path d="M462,210 C630,171 756,137 860,80" fill="none" stroke="url(#zstreak)" stroke-width="1" opacity=".55"/>
+  <path d="M462,210 C630,171 756,137 860,80" pathLength="1000" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="50 1100"><animate attributeName="stroke-dashoffset" values="50;-1000;-1000" keyTimes="0;.6;1" dur="9s" begin="1.0s" repeatCount="indefinite"/></path>
+  <circle cx="206" cy="151" r="0.6" fill="#E9D5FF" opacity="0.17"><animate attributeName="opacity" values="0.17;0.42;0.17" dur="4.5s" begin="2.4s" repeatCount="indefinite"/></circle>
+  <circle cx="128" cy="118" r="0.9" fill="#E9D5FF" opacity="0.22"><animate attributeName="opacity" values="0.22;0.55;0.22" dur="2.6s" begin="3.8s" repeatCount="indefinite"/></circle>
+  <circle cx="150" cy="150" r="0.9" fill="#E9D5FF" opacity="0.22"><animate attributeName="opacity" values="0.22;0.54;0.22" dur="3.1s" begin="1.3s" repeatCount="indefinite"/></circle>
+  <circle cx="80" cy="143" r="0.9" fill="#E9D5FF" opacity="0.13"><animate attributeName="opacity" values="0.13;0.32;0.13" dur="3.2s" begin="0.3s" repeatCount="indefinite"/></circle>
+  <circle cx="173" cy="105" r="0.9" fill="#E9D5FF" opacity="0.20"><animate attributeName="opacity" values="0.20;0.50;0.20" dur="2.8s" begin="3.4s" repeatCount="indefinite"/></circle>
+  <circle cx="817" cy="137" r="1.1" fill="#E9D5FF" opacity="0.22"><animate attributeName="opacity" values="0.22;0.55;0.22" dur="2.8s" begin="1.8s" repeatCount="indefinite"/></circle>
+  <circle cx="73" cy="144" r="0.9" fill="#E9D5FF" opacity="0.11"><animate attributeName="opacity" values="0.11;0.29;0.11" dur="4.1s" begin="3.1s" repeatCount="indefinite"/></circle>
+  <circle cx="463" cy="29" r="1.2" fill="#E9D5FF" opacity="0.11"><animate attributeName="opacity" values="0.11;0.27;0.11" dur="5.5s" begin="3.9s" repeatCount="indefinite"/></circle>
+  <circle cx="627" cy="173" r="0.9" fill="#E9D5FF" opacity="0.13"><animate attributeName="opacity" values="0.13;0.33;0.13" dur="4.2s" begin="3.0s" repeatCount="indefinite"/></circle>
+  <circle cx="641" cy="75" r="1.3" fill="#E9D5FF" opacity="0.10"><animate attributeName="opacity" values="0.10;0.26;0.10" dur="4.2s" begin="0.2s" repeatCount="indefinite"/></circle>
+  <circle cx="303" cy="180" r="0.6" fill="#E9D5FF" opacity="0.24"><animate attributeName="opacity" values="0.24;0.59;0.24" dur="5.7s" begin="2.8s" repeatCount="indefinite"/></circle>
+  <circle cx="54" cy="90" r="1.1" fill="#E9D5FF" opacity="0.11"><animate attributeName="opacity" values="0.11;0.28;0.11" dur="3.5s" begin="0.4s" repeatCount="indefinite"/></circle>
+  <circle cx="703" cy="167" r="1.2" fill="#E9D5FF" opacity="0.21"><animate attributeName="opacity" values="0.21;0.51;0.21" dur="4.5s" begin="0.2s" repeatCount="indefinite"/></circle>
+  <circle cx="405" cy="140" r="1.1" fill="#E9D5FF" opacity="0.10"><animate attributeName="opacity" values="0.10;0.26;0.10" dur="2.5s" begin="0.4s" repeatCount="indefinite"/></circle>
+  <circle cx="770" cy="28" r="0.8" fill="#E9D5FF" opacity="0.17"><animate attributeName="opacity" values="0.17;0.42;0.17" dur="5.6s" begin="0.5s" repeatCount="indefinite"/></circle>
+  <circle cx="223" cy="142" r="0.6" fill="#E9D5FF" opacity="0.12"><animate attributeName="opacity" values="0.12;0.31;0.12" dur="2.6s" begin="3.8s" repeatCount="indefinite"/></circle>
+  <circle cx="200" cy="95" r="0.8" fill="#E9D5FF" opacity="0.24"><animate attributeName="opacity" values="0.24;0.59;0.24" dur="5.0s" begin="2.4s" repeatCount="indefinite"/></circle>
+  <circle cx="411" cy="55" r="1.2" fill="#E9D5FF" opacity="0.11"><animate attributeName="opacity" values="0.11;0.29;0.11" dur="4.7s" begin="1.2s" repeatCount="indefinite"/></circle>
+    <ellipse cx="420.0" cy="95.0" rx="300" ry="90" fill="url(#halo)">
+      <animate attributeName="opacity" values=".7;1;.7" dur="6s" repeatCount="indefinite"/>
+    </ellipse>
+    <rect x="-300" y="-40" width="180" height="270" fill="url(#sweep)" transform="skewX(-28)">
+      <animate attributeName="x" values="-300;-300;1140" keyTimes="0;.4;1" dur="9s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="1" y="1" width="838" height="188" rx="16" fill="none" stroke="#2b2638" stroke-width="1.2"/>
+  <text x="425.0" y="101.0" text-anchor="middle" font-family="-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="26" letter-spacing="11"><tspan fill="#F5F3FF">NOON2</tspan><tspan fill="#A78BFA">DEV</tspan></text>
+  <text x="420.0" y="129.0" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="11" letter-spacing="1" fill="#8F88A8">web apps · realtime systems · AI tools</text>
 </svg>

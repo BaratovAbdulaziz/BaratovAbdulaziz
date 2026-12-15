@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" width="420" height="214">
+  <defs>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120b1f"/><stop offset="1" stop-color="#08050e"/></linearGradient>
+    <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA" stop-opacity=".25"/><stop offset=".6" stop-color="#2a1f3d"/><stop offset="1" stop-color="#A78BFA" stop-opacity=".7"/></linearGradient>
+    <radialGradient id="glow" cx="1" cy="0" r="1"><stop offset="0" stop-color="#A78BFA" stop-opacity=".28"/><stop offset=".6" stop-color="#A78BFA" stop-opacity="0"/></radialGradient>
+    <linearGradient id="orb" x1="0" x2="1"><stop offset="0" stop-color="#A78BFA" stop-opacity=".1"/><stop offset=".7" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#A78BFA" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="card"><rect x="1" y="1" width="418" height="212" rx="14"/></clipPath>
+    
+    <linearGradient id="cbase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f0820"/><stop offset=".55" stop-color="#07040d"/><stop offset="1" stop-color="#0d0619"/></linearGradient>
+    <radialGradient id="cneb1" cx=".12" cy="0" r=".9"><stop offset="0" stop-color="#7C3AED" stop-opacity=".32"/><stop offset=".5" stop-color="#7C3AED" stop-opacity=".06"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cneb2" cx="1" cy="1" r=".8"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".28"/><stop offset=".55" stop-color="#8B5CF6" stop-opacity=".04"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cstreak" x1="0" x2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0"/><stop offset=".55" stop-color="#A78BFA" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+    <filter id="cblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="420" height="214" fill="url(#cbase)"/>
+  <rect width="420" height="214" fill="url(#cneb1)"/>
+  <rect width="420" height="214" fill="url(#cneb2)"/>
+  <path d="M231,234 C315,193 378,154 440,90" fill="none" stroke="url(#cstreak)" stroke-width="7" opacity=".35" filter="url(#cblur)"/>
+  <path d="M231,234 C315,193 378,154 440,90" fill="none" stroke="url(#cstreak)" stroke-width="1" opacity=".55"/>
+  <path d="M231,234 C315,193 378,154 440,90" pathLength="1000" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="50 1100"><animate attributeName="stroke-dashoffset" values="50;-1000;-1000" keyTimes="0;.6;1" dur="9s" begin="2.7s" repeatCount="indefinite"/></path>
+  <circle cx="285" cy="160" r="1.3" fill="#E9D5FF" opacity="0.20"><animate attributeName="opacity" values="0.20;0.49;0.20" dur="4.7s" begin="3.6s" repeatCount="indefinite"/></circle>
+  <circle cx="360" cy="121" r="0.7" fill="#E9D5FF" opacity="0.23"><animate attributeName="opacity" values="0.23;0.58;0.23" dur="6.0s" begin="0.4s" repeatCount="indefinite"/></circle>
+  <circle cx="137" cy="196" r="0.9" fill="#E9D5FF" opacity="0.19"><animate attributeName="opacity" values="0.19;0.46;0.19" dur="3.6s" begin="3.6s" repeatCount="indefinite"/></circle>
+  <circle cx="144" cy="93" r="1.1" fill="#E9D5FF" opacity="0.32"><animate attributeName="opacity" values="0.32;0.79;0.32" dur="4.2s" begin="0.3s" repeatCount="indefinite"/></circle>
+  <circle cx="240" cy="15" r="0.6" fill="#E9D5FF" opacity="0.18"><animate attributeName="opacity" values="0.18;0.45;0.18" dur="4.9s" begin="1.1s" repeatCount="indefinite"/></circle>
+  <circle cx="287" cy="40" r="0.6" fill="#E9D5FF" opacity="0.15"><animate attributeName="opacity" values="0.15;0.36;0.15" dur="5.0s" begin="3.4s" repeatCount="indefinite"/></circle>
+  <circle cx="97" cy="55" r="0.5" fill="#E9D5FF" opacity="0.28"><animate attributeName="opacity" values="0.28;0.70;0.28" dur="3.6s" begin="0.5s" repeatCount="indefinite"/></circle>
+  <circle cx="269" cy="127" r="0.9" fill="#E9D5FF" opacity="0.17"><animate attributeName="opacity" values="0.17;0.43;0.17" dur="4.7s" begin="2.2s" repeatCount="indefinite"/></circle>
+  <circle cx="183" cy="41" r="1.3" fill="#E9D5FF" opacity="0.33"><animate attributeName="opacity" values="0.33;0.82;0.33" dur="4.9s" begin="4.0s" repeatCount="indefinite"/></circle>
+  <circle cx="242" cy="76" r="0.6" fill="#E9D5FF" opacity="0.27"><animate attributeName="opacity" values="0.27;0.68;0.27" dur="4.3s" begin="1.7s" repeatCount="indefinite"/></circle>
+  <circle cx="409" cy="174" r="0.6" fill="#E9D5FF" opacity="0.33"><animate attributeName="opacity" values="0.33;0.84;0.33" dur="2.5s" begin="2.6s" repeatCount="indefinite"/></circle>
+  <circle cx="135" cy="152" r="1.4" fill="#E9D5FF" opacity="0.26"><animate attributeName="opacity" values="0.26;0.64;0.26" dur="5.2s" begin="0.2s" repeatCount="indefinite"/></circle>
+  <circle cx="278" cy="31" r="0.9" fill="#E9D5FF" opacity="0.21"><animate attributeName="opacity" values="0.21;0.53;0.21" dur="2.8s" begin="3.0s" repeatCount="indefinite"/></circle>
+  <circle cx="46" cy="59" r="0.6" fill="#E9D5FF" opacity="0.29"><animate attributeName="opacity" values="0.29;0.71;0.29" dur="3.6s" begin="0.2s" repeatCount="indefinite"/></circle>
+  <circle cx="19" cy="51" r="1.0" fill="#E9D5FF" opacity="0.14"><animate attributeName="opacity" values="0.14;0.36;0.14" dur="2.6s" begin="2.7s" repeatCount="indefinite"/></circle>
+  <circle cx="221" cy="35" r="0.8" fill="#E9D5FF" opacity="0.17"><animate attributeName="opacity" values="0.17;0.42;0.17" dur="3.5s" begin="1.6s" repeatCount="indefinite"/></circle>
+  <circle cx="96" cy="47" r="0.7" fill="#E9D5FF" opacity="0.21"><animate attributeName="opacity" values="0.21;0.52;0.21" dur="4.4s" begin="3.5s" repeatCount="indefinite"/></circle>
+  <circle cx="270" cy="97" r="0.5" fill="#E9D5FF" opacity="0.18"><animate attributeName="opacity" values="0.18;0.45;0.18" dur="4.7s" begin="1.6s" repeatCount="indefinite"/></circle>
+    <rect width="420" height="214" fill="url(#glow)"/>
+    <g transform="rotate(-14 352 32)">
+      <path d="M292,32 a60,14 0 1,0 120,0 a60,14 0 1,0 -120,0" fill="none" stroke="url(#orb)" stroke-width="1.3"/>
+      <circle r="2.6" fill="#fff" filter="url(#soft)"><animateMotion dur="5.0s" repeatCount="indefinite" path="M292,32 a60,14 0 1,0 120,0 a60,14 0 1,0 -120,0"/></circle>
+    </g>
+    <rect x="-200" y="-20" width="120" height="260" fill="url(#sh)" transform="skewX(-20)">
+      <animate attributeName="x" values="-200;-200;640" keyTimes="0;.55;1" dur="7.0s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="1" y="1" width="418" height="212" rx="14" fill="none" stroke="url(#bd)" stroke-width="1.4"/>
+  <rect x="28" y="1" width="60" height="2" rx="1" fill="#A78BFA">
+    <animate attributeName="width" values="60;120;60" dur="4s" repeatCount="indefinite"/>
+  </rect>
+  <path d="M404,20 Q405.08,24.92 410,26 Q405.08,27.08 404,32 Q402.92,27.08 398,26 Q402.92,24.92 404,20Z" fill="#fff" filter="url(#soft)">
+    <animate attributeName="opacity" values="1;.35;1" dur="2.6s" begin="0.0s" repeatCount="indefinite"/>
+  </path>
+  <text x="28" y="40" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="11" letter-spacing="3" fill="#A78BFA">PROJECT 01</text>
+  <text x="28" y="76" font-family="-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="22" font-weight="600" fill="#F5F3FF">emotion-link-signaling</text>
+  <text font-family="-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.5" fill="#a59ec2">
+    <tspan x="28" y="108">WebSocket signaling server for WebRTC</tspan><tspan x="28" y="128">peer connections with room management.</tspan>
+  </text>
+  <rect x="28" y="160" width="73" height="24" rx="12" fill="#A78BFA" fill-opacity=".12" stroke="#A78BFA" stroke-opacity=".45"/><text x="65" y="176" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#C4B5FD">Node.js</text><rect x="109.1" y="160" width="88" height="24" rx="12" fill="#A78BFA" fill-opacity=".12" stroke="#A78BFA" stroke-opacity=".45"/><text x="153" y="176" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#C4B5FD">WebSocket</text><rect x="204.8" y="160" width="66" height="24" rx="12" fill="#A78BFA" fill-opacity=".12" stroke="#A78BFA" stroke-opacity=".45"/><text x="238" y="176" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#C4B5FD">WebRTC</text>
+  <g font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#A78BFA">
+    <text x="392" y="200" text-anchor="end">view repo</text>
+    <text x="396" y="200">→<animateTransform attributeName="transform" type="translate" values="0,0;4,0;0,0" dur="1.6s" repeatCount="indefinite"/></text>
+  </g>
+</svg>

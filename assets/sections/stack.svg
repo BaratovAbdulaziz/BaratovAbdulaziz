@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 64" width="840" height="64">
+  <defs>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <linearGradient id="ll" x1="0" x2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+    <linearGradient id="rl" x1="0" x2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="120" y="31" width="222" height="1.5" fill="url(#ll)"/>
+  <rect x="498" y="31" width="222" height="1.5" fill="url(#rl)"/>
+  <ellipse cy="31.75" rx="14" ry="2" fill="#fff" filter="url(#soft)">
+    <animate attributeName="cx" values="342;140" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0" dur="2.6s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cy="31.75" rx="14" ry="2" fill="#fff" filter="url(#soft)">
+    <animate attributeName="cx" values="498;700" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0" dur="2.6s" repeatCount="indefinite"/>
+  </ellipse>
+  <text x="423.5" y="38" text-anchor="middle" font-family="-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="18" font-weight="500" letter-spacing="7" fill="#EDE9FE">STACK</text>
+  <path d="M479.5,13 Q480.4,17.1 484.5,18 Q480.4,18.9 479.5,23 Q478.6,18.9 474.5,18 Q478.6,17.1 479.5,13Z" fill="#C4B5FD" filter="url(#soft)">
+    <animate attributeName="opacity" values="1;.35;1" dur="2.4s" begin="0s" repeatCount="indefinite"/>
+  </path>
+</svg>

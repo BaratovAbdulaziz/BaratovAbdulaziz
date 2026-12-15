@@ -6,7 +6,7 @@
 
 <img src="assets/tagline.svg" width="100%" alt="Full-stack developer from Samarkand · Python · TypeScript · React · PostgreSQL" />
 
-<br/><br/>
+<img src="assets/facts.svg" width="100%" alt="Location: Samarkand, Uzbekistan · Timezone: UTC+5 · Role: Full-stack developer · Builds: web, realtime, AI" />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/sections/about.svg" />
@@ -23,6 +23,10 @@
 </picture>
 
 <img src="assets/stack.svg" width="100%" alt="Python, TypeScript, JavaScript, React, Node.js, Tailwind, PostgreSQL, Supabase, Docker, Vite, Figma, Git" />
+
+<br/>
+
+<img src="assets/focus.svg" width="100%" alt="Frontend: React, TypeScript, Tailwind, Vite · Backend and realtime: Python, Node.js, PostgreSQL, Supabase, WebSocket · AI and tooling: OpenRouter, Docker, Git, Figma" />
 
 <br/><br/>
 

@@ -211,4 +211,6 @@ write("tagline.svg", cosmic.tagline(["Full-stack developer from Samarkand",
                                      "Python · TypeScript · React · PostgreSQL",
                                      "From concept to ship ✦"]))
 write("stack.svg", cosmic.stack_grid())
+write("facts.svg", cosmic.facts_strip())
+write("focus.svg", cosmic.focus_cards())
 print("ok")

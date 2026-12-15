@@ -200,3 +200,99 @@ def stack_grid():
   <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="18" fill="none" stroke="#2a1f3d" stroke-width="1.4"/>
   {"".join(tiles)}
 </svg>'''
+
+
+# --------------------------------------------------------------------------- info blocks
+FACTS = [("LOCATION", "Samarkand, Uzbekistan"), ("TIMEZONE", "UTC+5"),
+         ("ROLE", "Full-stack developer"), ("BUILDS", "Web · Realtime · AI")]
+
+
+def facts_strip(w=840, h=92):
+    """One glass panel of quick facts, split into cells, with a light running along its edge."""
+    cw = w / len(FACTS)
+    cells = []
+    for i, (label, value) in enumerate(FACTS):
+        cx = cw * i + cw / 2
+        if i:
+            cells.append(f'<line x1="{cw*i:.0f}" y1="22" x2="{cw*i:.0f}" y2="{h-22}" stroke="#2a1f3d"/>')
+        cells.append(
+            f'<text x="{cx:.0f}" y="38" text-anchor="middle" font-family="{MONO}" font-size="10.5" letter-spacing="3" fill="{V2}">{label}</text>'
+            f'<text x="{cx:.0f}" y="62" text-anchor="middle" font-family="{SANS}" font-size="15" font-weight="600" fill="#F5F3FF">{esc(value)}</text>'
+            f'<circle cx="{cx:.0f}" cy="{h-12}" r="2" fill="{V2}" opacity=".3">'
+            f'<animate attributeName="opacity" values=".2;1;.2" dur="2.4s" begin="{i*.6:.1f}s" repeatCount="indefinite"/></circle>')
+    edge = f"M16,1 H{w-16} A15,15 0 0 1 {w-1},16 V{h-16} A15,15 0 0 1 {w-16},{h-1} H16 A15,15 0 0 1 1,{h-16} V16 A15,15 0 0 1 16,1 Z"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+  <defs>
+    {bg_defs("f")}
+    <clipPath id="fr"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#fr)">{space_bg("f", w, h, seed=31, stars=14, streaks=())}</g>
+  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16" fill="none" stroke="#2a1f3d" stroke-width="1.4"/>
+  <path d="{edge}" pathLength="1000" fill="none" stroke="{V4}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="90 910">
+    <animate attributeName="stroke-dashoffset" values="0;-1000" dur="9s" repeatCount="indefinite"/>
+  </path>
+  {"".join(cells)}
+</svg>'''
+
+
+FOCUS = [
+    ("01", "Frontend", "Typed, responsive interfaces",
+     ["React", "TypeScript", "Tailwind", "Vite"], "browser"),
+    ("02", "Backend &amp; Realtime", "APIs, data and live connections",
+     ["Python", "Node.js", "PostgreSQL", "Supabase", "WebSocket"], "db"),
+    ("03", "AI &amp; Tooling", "Agents, automation and shipping",
+     ["OpenRouter", "Docker", "Git", "Figma"], "spark"),
+]
+
+
+def _focus_icon(kind, x, y):
+    s = f'fill="none" stroke="url(#fi)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
+    if kind == "browser":
+        return (f'<rect x="{x}" y="{y}" width="34" height="26" rx="4" {s}/><line x1="{x}" y1="{y+8}" x2="{x+34}" y2="{y+8}" {s}/>'
+                f'<path d="M{x+10},{y+14} l-4,4 4,4 M{x+24},{y+14} l4,4 -4,4" {s}/>')
+    if kind == "db":
+        return (f'<ellipse cx="{x+17}" cy="{y+4}" rx="15" ry="5" {s}/>'
+                f'<path d="M{x+2},{y+4} v18 a15,5 0 0 0 30,0 v-18 M{x+2},{y+13} a15,5 0 0 0 30,0" {s}/>')
+    return (f'<path d="M{x+17},{y} Q{x+19},{y+11} {x+30},{y+13} Q{x+19},{y+15} {x+17},{y+26} '
+            f'Q{x+15},{y+15} {x+4},{y+13} Q{x+15},{y+11} {x+17},{y}Z" {s}>'
+            f'<animateTransform attributeName="transform" type="rotate" values="0 {x+17} {y+13};90 {x+17} {y+13};90 {x+17} {y+13}" keyTimes="0;.3;1" dur="4s" repeatCount="indefinite"/></path>')
+
+
+def focus_cards(w=840, h=220):
+    """Three 'what I build' cards, drawn from the stack and the featured projects."""
+    gap = 18
+    cw = (w - 2 * gap) / 3
+    cards = []
+    for i, (num, title, sub, tags, icon) in enumerate(FOCUS):
+        x = i * (cw + gap)
+        pills, px, py = [], 22, 150
+        for t in tags:
+            tw = len(t) * 6.9 + 18
+            if px + tw > cw - 18:
+                px, py = 22, py + 30
+            pills.append(f'<rect x="{px:.0f}" y="{py}" width="{tw:.0f}" height="22" rx="11" fill="{V1}" fill-opacity=".12" stroke="{V1}" stroke-opacity=".4"/>'
+                         f'<text x="{px+tw/2:.0f}" y="{py+15}" text-anchor="middle" font-family="{MONO}" font-size="11" fill="{V4}">{esc(t)}</text>')
+            px += tw + 6
+        cards.append(f'''
+  <g transform="translate({x:.0f} 0)">
+    <clipPath id="fc{i}"><rect x="1" y="1" width="{cw-2:.0f}" height="{h-2}" rx="16"/></clipPath>
+    <g clip-path="url(#fc{i})">{space_bg(f"k{i}", cw, h, seed=40 + i, stars=10, streaks=())}</g>
+    <rect x="1" y="1" width="{cw-2:.0f}" height="{h-2}" rx="16" fill="none" stroke="url(#fb)" stroke-width="1.3"/>
+    <rect x="22" y="1" width="46" height="2" rx="1" fill="{V2}">
+      <animate attributeName="width" values="46;{cw-44:.0f};46" dur="5s" begin="{i*.8:.1f}s" repeatCount="indefinite"/>
+    </rect>
+    {_focus_icon(icon, 22, 26)}
+    <text x="{cw-22:.0f}" y="46" text-anchor="end" font-family="{MONO}" font-size="12" letter-spacing="2" fill="{V2}" opacity=".7">{num}</text>
+    <text x="22" y="92" font-family="{SANS}" font-size="18" font-weight="600" fill="#F5F3FF">{title}</text>
+    <text x="22" y="116" font-family="{SANS}" font-size="12.5" fill="#a59ec2">{esc(sub)}</text>
+    {"".join(pills)}
+  </g>''')
+    defs = "".join(bg_defs(f"k{i}") for i in range(3))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+  <defs>
+    {defs}
+    <linearGradient id="fb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{V2}" stop-opacity=".55"/><stop offset=".5" stop-color="#2a1f3d"/><stop offset="1" stop-color="{V1}" stop-opacity=".4"/></linearGradient>
+    <linearGradient id="fi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="{V2}"/></linearGradient>
+  </defs>
+  {"".join(cards)}
+</svg>'''

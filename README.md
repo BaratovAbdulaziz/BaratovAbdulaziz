@@ -76,7 +76,7 @@
 
 <a href="mailto:abdulazizbaratov12@gmail.com"><img src="assets/contact/email.svg" height="56" alt="Email: abdulazizbaratov12@gmail.com" /></a>
 &nbsp;
-<a href="https://t.me/Pathfi1nder"><img src="assets/contact/telegram.svg" height="56" alt="Telegram: t.me/Pathfi1nder" /></a>
+<a href="https://t.me/Pathfi1nder"><img src="assets/contact/telegram.svg" height="56" alt="Telegram: t.me/noon_dev" /></a>
 
 <sub><a href="mailto:abdulazizbaratov12@gmail.com">Email</a> · <a href="https://t.me/Pathfi1nder">Telegram</a></sub>
 
